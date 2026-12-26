@@ -1,0 +1,53 @@
+<!--
+title: Ice
+address: /research/ice/
+about: How does ice start on a surface? A model of freezing to play with, and the seeding method by Tianmu Yuan and colleagues.
+topic: ice
+scripts: stage ice pages
+-->
+<header class="ground ice">
+{{ menu }}
+<div class="question">
+<h1>How does ice start on a surface?</h1>
+<p>From a seed. A small one melts, and a big enough one freezes the water around it. The size where that changes, the critical size, sets how easily ice forms.</p>
+</div>
+<canvas id="stage" class="stage" role="img" aria-label="Seeds of ice on a surface, small on the left and large on the right. The small ones melt and the large ones grow into the water."></canvas>
+<div class="panel top">
+<div class="controls">
+<p class="small">Blue dots are water, white is ice, and orange is what is left of each seed.</p>
+<label class="slider tall wide"><span>Temperature: <span id="warm-now">below the melting point</span></span><input id="warm" type="range" min="-12" max="4" value="-8" autocomplete="off"></label>
+<div class="set">
+<p class="reading large" aria-live="polite"><strong id="grew">0 of 7</strong><span id="meaning">seeds have grown so far</span></p>
+<div class="buttons"><button id="again" class="button" type="button">Start again</button><button id="pause" class="button steady" type="button">Pause</button></div>
+</div>
+</div>
+<div class="chart">
+<p class="key"><span>Molecules of ice in each seed</span><span><i style="background: #ffa35c"></i>Grew</span><span><i style="background: #6fb1d8"></i>Melted</span></p>
+<svg viewBox="0 0 400 170" role="img" aria-label="Chart of the size of each seed over time. Lines for small seeds fall to zero and lines for large seeds rise.">
+<path class="grid" d="M38 12H392M38 72H392"/><path class="axis" d="M38 132H392"/>
+<text id="top" x="30" y="17" text-anchor="end">200</text><text id="middle" x="30" y="77" text-anchor="end">100</text><text x="30" y="137" text-anchor="end">0</text>
+<text x="215" y="153" text-anchor="middle">Time</text>
+<g id="seeds"></g>
+</svg>
+</div>
+</div>
+</header>
+
+<main id="main" class="page">
+<div class="two">
+<section class="prose">
+<h2>Seeds that find their own place</h2>
+<p>Most freezing in nature starts on a surface, but waiting for it can outlast any simulation. Seeding skips the wait: put in a small crystal, and see whether it grows.</p>
+<p>On a surface you also need to know how the crystal sits. Our method, RSeeds, keeps each seed rigid and lets it move over the surface, above the melting point, until it settles. That shows which form of ice, which face and which rotation the surface favours, and it gives an estimate of the critical size.</p>
+<p>The model at the top of this page is the textbook lattice model of freezing, not RSeeds itself.</p>
+<ul class="papers">
+{{ papers ice }}
+<li><a href="https://github.com/TianmuYuan/MD_analysis">Code that tells ice from water in a simulation</a><br>GitHub</li>
+</ul>
+</section>
+<figure>
+<img class="seed" src="/assets/images/ice-seed.webp" alt="A seed of ice, drawn as orange molecules joined by blue bonds, resting on a surface of grey, red and white atoms." width="677" height="504">
+<figcaption>A seed of ice on a surface, from the RSeeds simulations.</figcaption>
+</figure>
+</div>
+</main>

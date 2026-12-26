@@ -1,0 +1,63 @@
+<!--
+title: Membranes
+address: /research/membranes/
+about: Why do flakes speed up a membrane? A model of gas flow to play with, and the papers by Tianmu Yuan behind it.
+topic: membranes
+scripts: stage membrane pages
+-->
+<header class="ground membranes">
+{{ menu }}
+<div class="question">
+<h1>Why do flakes speed up a membrane?</h1>
+<p>A polymer is a maze of pores. A flake blocks the gas, but the small gap beside it is a straight, open channel. Enough flakes, lined up with the flow, turn the maze into lanes.</p>
+</div>
+<canvas id="stage" class="stage" role="img" aria-label="A model membrane. White streams of gas run from left to right between dark polymer sites, and gather along the orange flakes."></canvas>
+<div class="panel top">
+<div class="controls">
+<p class="small">Dark dots are polymer, orange lines are flakes, and white is the path of the gas from left to right.</p>
+<div class="set">
+<label class="slider tall"><span>Flakes: <span id="flakes-now">29</span></span><input id="flakes" type="range" min="0" max="35" value="29" autocomplete="off"></label>
+<fieldset>
+<legend>Gap beside each flake</legend>
+<label><input type="radio" name="gap" value="0">None</label>
+<label><input type="radio" name="gap" value="1" checked>One site</label>
+</fieldset>
+</div>
+<div class="set">
+<p class="reading large" aria-live="polite"><strong id="ratio">3.5×</strong><span id="meaning">the gas flow of the polymer alone</span></p>
+<div class="buttons"><button id="again" class="button" type="button">New polymer</button><button id="pause" class="button steady" type="button">Pause</button></div>
+</div>
+</div>
+<div class="chart">
+<p class="key"><span>Gas flow, polymer alone = 1</span><span><i style="background: #ffa35c"></i>One-site gap</span><span><i style="background: #a9cdea"></i>No gap</span></p>
+<svg viewBox="0 0 400 170" role="img" aria-label="Chart of gas flow against number of flakes, for a one-site gap and for no gap">
+<path class="grid" d="M30 12H392M30 72H392"/><path class="axis" d="M30 132H392"/>
+<text id="top" x="22" y="17" text-anchor="end">4</text><text id="middle" x="22" y="77" text-anchor="end">2</text><text x="22" y="137" text-anchor="end">0</text>
+<text x="30" y="153" text-anchor="middle">0</text><text x="211" y="153" text-anchor="middle">Flakes</text><text id="most" x="392" y="153" text-anchor="end">35</text>
+<path id="closed" class="line" stroke="#a9cdea"/><path id="open" class="line" stroke="#ffa35c" stroke-width="3.5"/>
+<circle id="dot" r="6.5" cx="-20" cy="-20" fill="#ffffff" stroke="#0b4f86" stroke-width="2"/>
+</svg>
+</div>
+</div>
+</header>
+
+<main id="main" class="page">
+<div class="two">
+<figure class="maps">
+<p class="over">Polymer alone</p>
+<img class="map" src="/assets/images/flux-polymer.webp" alt="Map of carbon dioxide flow through the polymer alone. A few faint, winding paths cross the membrane." width="1568" height="392">
+<p class="over">With flakes and a one-site gap</p>
+<img class="map" src="/assets/images/flux-flakes.webp" alt="Map of carbon dioxide flow with flakes. Strong, straight bands of flow run along the flakes." width="1568" height="392">
+<figcaption>Where carbon dioxide flows in the paper's own model. Darker is more flow. From Fig. 5 of the 2024 paper, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+</figure>
+<section class="prose">
+<h2>It is the geometry</h2>
+<p>Some polymer membranes become both more permeable and more selective when graphene oxide flakes are mixed in. We asked why, with a lattice model and dynamic mean field theory, because atom-by-atom simulations cannot yet reach the sizes and times involved.</p>
+<p>The answer is geometry. Flakes with exactly the polymer's chemistry still raise the permeability about ninefold, and raise the selectivity too. Take the flakes out, leave only their holes, and most of the gain goes.</p>
+<p>The model at the top of this page is simpler than the paper's. It has one gas instead of two, and nothing attracts it.</p>
+</section>
+</div>
+<div class="two">
+{{ two-lists membranes }}
+</div>
+</main>

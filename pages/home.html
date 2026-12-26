@@ -1,0 +1,36 @@
+<!--
+title: Home
+address: /
+about: Tianmu Yuan, postdoctoral research associate at the University of Manchester. Statistical mechanics and machine-learned simulations of how molecules and ions move through materials.
+fills: yes
+scripts: stage membrane pages
+-->
+<header class="ground membranes front">
+{{ menu }}
+<div class="heading">
+<h1><span>Gas cannot pass through a flake.</span> <span>Add flakes, and more gas gets through.</span></h1>
+<p>Dark dots are polymer, orange lines are flakes, and white is the path of the gas from left to right.</p>
+</div>
+<div class="fill-stage"><canvas id="stage" role="img" aria-label="A model membrane. White streams of gas run from left to right between dark polymer sites, and gather along the orange flakes."></canvas></div>
+<div class="panel">
+<div class="set">
+<label class="slider"><span>Flakes: <span id="flakes-now">29</span></span><input id="flakes" type="range" min="0" max="35" value="29" autocomplete="off"></label>
+<button id="pause" class="button steady" type="button">Pause</button>
+</div>
+<p class="reading" aria-live="polite"><strong id="ratio">3.5×</strong><span id="meaning">the gas flow of the polymer alone</span></p>
+<p><a href="/research/membranes/">Open the full model</a></p>
+</div>
+</header>
+
+<main id="main" class="hello">
+<img class="portrait" src="/assets/images/portrait.jpg" alt="Portrait of Tianmu Yuan" width="150" height="175">
+<div class="intro">
+<p>I'm Tianmu (Tim) Yuan, a postdoctoral research associate. I use statistical mechanics and machine-learned simulations to study how molecules and ions move through materials.</p>
+<p class="links">{{ links }}</p>
+</div>
+<nav class="doors" aria-label="Research topics">
+<a class="door" href="/research/membranes/"><img src="/assets/images/topic-membranes.webp" alt="" width="760" height="418"><strong>Membranes</strong><span>Why do flakes speed them up?</span></a>
+<a class="door" href="/research/batteries/"><img src="/assets/images/topic-batteries.webp" alt="" width="760" height="418"><strong>Batteries</strong><span>What grows between lithium and a solid electrolyte?</span></a>
+<a class="door" href="/research/ice/"><img src="/assets/images/topic-ice.webp" alt="" width="760" height="418"><strong>Ice</strong><span>How does it start on a surface?</span></a>
+</nav>
+</main>

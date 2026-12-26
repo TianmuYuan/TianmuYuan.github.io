@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ about }}">
+{{ hidden }}
+<link rel="canonical" href="{{ address }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ about }}">
+<meta property="og:url" content="{{ address }}">
+<meta property="og:image" content="{{ site }}/assets/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/images/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ file /assets/style.css }}">
+{{ person }}
+</head>
+<body {{ body }}>
+<a class="skip" href="#main">Skip to the content</a>
+{{ content }}
+{{ others }}
+{{ footer }}
+{{ scripts }}
+</body>
+</html>

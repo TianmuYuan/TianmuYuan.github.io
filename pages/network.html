@@ -1,0 +1,88 @@
+<!--
+title: The Li₂S network
+address: /research/batteries/network/
+about: What stays when the lithium turns round? The Li2S network in a reacted battery interface, from a simulation by Tianmu Yuan, as a block to turn.
+topic: batteries
+scripts: stage battery pages
+-->
+<header class="ground batteries">
+{{ menu }}
+<div class="question">
+<h1>What stays when the lithium turns round?</h1>
+<div>
+<nav class="tabs" aria-label="Batteries">
+<a href="/research/batteries/">The reaction</a>
+<a href="/research/batteries/network/" aria-current="page">The Li<sub>2</sub>S network</a>
+</nav>
+<p>The Li<sub>2</sub>S. It links into one network that runs through the whole layer, and reversing the electric field does not take it apart. The interface remembers.</p>
+</div>
+</div>
+<canvas id="stage" class="stage network" role="img" aria-label="The Li2S in the reacted layer, one connected network of sulfur atoms from one end to the other"></canvas>
+<div class="panel top near">
+<div class="products">
+<p class="small">The layer is 88 Å thick. How far can you get on one connected piece?</p>
+<div role="group" aria-label="Product">
+<button class="button" type="button" data-show="S" aria-pressed="true"><b>Li<sub>2</sub>S</b><span><i style="width: 100%; background: #ff9d4d"></i></span><b>88 Å</b></button>
+<button class="button" type="button" data-show="P" aria-pressed="false"><b>Li<sub>3</sub>P</b><span><i style="width: 14%; background: #ffffff; border: 1.5px solid #8c9eea"></i></span><b>12 Å</b></button>
+<button class="button" type="button" data-show="C" aria-pressed="false"><b>LiCl</b><span><i style="width: 17.4%; background: #c39fe8"></i></span><b>15 Å</b></button>
+</div>
+</div>
+<div class="turn">
+<div class="words" aria-live="polite">
+<p data-show="S">All the way. The 540 sulfur atoms of the Li<sub>2</sub>S form one network, from the lithium metal on the left to the far side. The white line is one way across, over 25 of them. Drag the block to turn it.</p>
+<p data-show="P" hidden>Not far. The Li<sub>3</sub>P is in 42 separate pieces. The longest, drawn brightest, has eight phosphorus atoms.</p>
+<p data-show="C" hidden>Not far. The LiCl is in 50 separate pieces. The longest, drawn brightest, has eleven chlorine atoms.</p>
+<p id="failed" hidden>The simulation did not load. Reload the page to try again.</p>
+</div>
+<div class="set"><button id="pause" class="button steady" type="button">Stop</button><label class="slider grow">Turn<input id="angle" type="range" min="0" max="360" value="24" autocomplete="off"></label></div>
+</div>
+</div>
+</header>
+
+<main id="main" class="page">
+<div class="two">
+<section class="prose">
+<h2>What happens when I reverse the field</h2>
+<p>Lithium crosses this layer one way when a battery is charged, and back again when it is discharged. In my simulations I reverse the electric field to see what that does.</p>
+<p>The lithium turns round with the field. The Li<sub>2</sub>S does not come apart. Once it has linked up, it stays linked, whichever way the field points.</p>
+<p>The reaction also makes Li<sub>3</sub>P and LiCl. They stay in small, separate pieces, so only the Li<sub>2</sub>S runs from the lithium metal to the far side.</p>
+<p>The block at the top of this page is the reacted layer from my own simulation, with each atom at its average position over one picosecond. It shows the sulfur, phosphorus and chlorine, and leaves the lithium out.</p>
+</section>
+<figure class="graph">
+<p class="over">Length of the longest connected piece</p>
+<div class="axes">
+<div class="y"><span style="--at: 0%">0</span><span style="--at: 25%">25 Å</span><span style="--at: 50%">50 Å</span><span style="--at: 75%">75 Å</span><span style="--at: 100%">100 Å</span></div>
+<div class="plot">
+<div class="field">
+<i class="base" style="--at: 0%"></i><i style="--at: 25%"></i><i style="--at: 50%"></i><i style="--at: 75%"></i><i style="--at: 100%"></i>
+<svg viewBox="0 0 1000 100" preserveAspectRatio="none" role="img" aria-label="Line chart. The longest piece of Li2S spans the whole layer, 88 ångströms, for any joining distance from 4 ångströms. Li3P and LiCl stay below 30 ångströms until the joining distance is above 6 ångströms, and span the layer only at about 7.">
+<path d="M340 0V100" stroke="#0a2238" stroke-width="1.5" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+<path d="M0 100L140 100L150 98.6L160 97.7L170 97.7L180 96.3L190 96.1L220 96.1L230 93.6L240 92.8L250 92.1L260 87.7L450 87.7L460 82.2L480 82.2L490 80L520 80L530 77.9L550 77.9L560 72.2L740 72.2L750 63L760 58.8L770 58.8L780 29.9L800 29.9L810 27.3L820 27.3L830 15.8L1000 15.8" fill="none" stroke="#353a75" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path d="M0 100L60 100L70 97.9L80 96.9L90 95.8L150 95.8L160 93.7L190 93.7L200 90.5L220 90.5L230 84.7L390 84.7L400 80L520 80L530 76.7L570 76.7L580 74.9L640 74.9L650 57.8L690 57.8L700 48.4L740 48.4L750 47.1L760 47.1L770 38.6L780 38.6L790 21.5L800 11.5L1000 11.5" fill="none" stroke="#8455b8" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path d="M0 100L60 100L70 97.6L80 97.6L90 96.8L100 94L110 90.5L120 90.3L130 84.8L140 84.8L150 69L160 64.9L170 46.5L180 39.1L190 12.1L1000 12.1" fill="none" stroke="#e8730c" stroke-width="4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg>
+<b style="left: 45%; top: calc(12% + 8px)"><i style="background: #e8730c"></i>Li<sub>2</sub>S</b>
+<b style="right: 37%; top: calc(62.5% - 11px)"><i style="background: #8455b8"></i>LiCl</b>
+<b style="left: min(80%, 100% - 60px); top: calc(87.5% - 11px)"><i style="background: #353a75"></i>Li<sub>3</sub>P</b>
+<span class="note" style="left: calc(34% + 7px); top: calc(37.5% - 10px)">4.7 Å</span>
+</div>
+<div class="x"><span style="--at: 0%">3</span><span style="--at: 20%">4</span><span style="--at: 40%">5</span><span style="--at: 60%">6</span><span style="--at: 80%">7</span><span style="--at: 100%">8</span></div>
+<p>Joined if closer than this (Å)</p>
+</div>
+</div>
+<figcaption>The picture at the top uses 4.7 Å, the dashed line. Any distance between 4 and 7 Å gives the same answer. Only the Li<sub>2</sub>S links up across the whole layer.</figcaption>
+</figure>
+<section>
+<h2>{{ paper-or-preprint batteries }}, data and talk</h2>
+<ul class="papers">
+{{ papers batteries without code }}
+<li><a href="https://github.com/TianmuYuan/Li-LPSCL-Interface">Force field, starting structure and input files</a><br>GitHub</li>
+<li><span>Effect of electric fields on ion transport at the argyrodite Li<sub>6</sub>PS<sub>5</sub>Cl and Li metal interface</span><br>Talk at Solid State Ionics 25, Singapore, July 2026</li>
+</ul>
+</section>
+<section>
+<h2>The reaction</h2>
+<a class="door wide" href="/research/batteries/"><img src="/assets/images/reaction.webp" alt="" width="1920" height="495"><span>The network forms when lithium metal meets the electrolyte.</span><span class="go">See what grows between them</span></a>
+</section>
+</div>
+</main>

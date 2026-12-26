@@ -1,0 +1,30 @@
+<!--
+title: Publications
+address: /publications/
+about: Peer-reviewed papers, preprints and manuscripts by Tianmu Yuan on membranes, batteries and ice.
+scripts: pages
+-->
+<header>
+{{ menu }}
+<div class="title">
+<h1>Publications</h1>
+<div>
+<p>{{ how-many }} peer-reviewed papers, {{ how-many-first }} of them as first author. Preprints and manuscripts have their own list.</p>
+<div id="topics" class="filter" role="group" aria-label="Show papers on" hidden>
+<button type="button" data-topic="" aria-pressed="true">All</button>
+{{ buttons }}
+</div>
+</div>
+</div>
+</header>
+
+<main id="main" class="page lists">
+<section>
+<h2>Peer-reviewed papers</h2>
+{{ peer-reviewed }}
+</section>
+<section>
+<h2>Preprints and manuscripts</h2>
+{{ not-peer-reviewed }}
+</section>
+</main>
