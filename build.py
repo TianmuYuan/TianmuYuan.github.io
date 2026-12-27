@@ -227,7 +227,7 @@ def menu(page):
         here = "page" if address == page["address"] else "true" if page["address"].startswith(address) else ""
         items.append(f'<a href="{address}"' + (f' aria-current="{here}"' if here else "") + f">{name}</a>")
     return (f'<div class="bar">\n<p class="logo"><a href="/"><img src="{stamped(f"/assets/images/{logo}.svg")}" '
-            f'alt="Yuan" width="152" height="64"></a>{place}</p>\n'
+            f'alt="Yuan" width="165" height="64"></a>{place}</p>\n'
             '<nav class="menu" aria-label="Main">\n' + "\n".join(items) + "\n</nav>\n</div>")
 
 
