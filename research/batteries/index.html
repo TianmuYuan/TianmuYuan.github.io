@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batteries, Tianmu (Tim) Yuan</title>
+<meta name="description" content="What grows between lithium metal and a solid electrolyte? A simulation by Tianmu Yuan, atom by atom, before the reaction, after it and in motion.">
+<link rel="canonical" href="https://tianmuyuan.github.io/research/batteries/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Batteries, Tianmu (Tim) Yuan">
+<meta property="og:description" content="What grows between lithium metal and a solid electrolyte? A simulation by Tianmu Yuan, atom by atom, before the reaction, after it and in motion.">
+<meta property="og:url" content="https://tianmuyuan.github.io/research/batteries/">
+<meta property="og:image" content="https://tianmuyuan.github.io/assets/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/images/icon.png?1c004868" type="image/png" sizes="180x180">
+<link rel="icon" href="/assets/images/icon.svg?1ee6f228" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/assets/images/icon.png?1c004868">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?d0a7426a">
+</head>
+<body data-page="batteries">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="ground batteries">
+<div class="bar">
+<p class="logo"><a href="/"><img src="/assets/images/logo.svg?47bcc37e" alt="Yuan" width="152" height="64"></a></p>
+<nav class="menu" aria-label="Main">
+<a href="/research/" aria-current="true">Research</a>
+<a href="/publications/">Publications</a>
+<a href="/teaching/">Teaching</a>
+<a href="/code/">Code</a>
+<a href="/cv/">CV</a>
+</nav>
+</div>
+<div class="question">
+<h1>What grows between lithium and a solid electrolyte?</h1>
+<div>
+<nav class="tabs" aria-label="Batteries">
+<a href="/research/batteries/" aria-current="page">The reaction</a>
+<a href="/research/batteries/network/">The Li<sub>2</sub>S network</a>
+</nav>
+<p>A new layer, the interphase, because the two react. The PS<sub>4</sub> groups of the electrolyte come apart, and their sulfur ends up in Li<sub>2</sub>S.</p>
+</div>
+</div>
+<div class="scene">
+<canvas id="stage" class="stage reaction" role="img" aria-label="Lithium metal on the left and crystalline Li6PS5Cl on the right, before they react"></canvas>
+<input id="compare" class="compare" type="range" min="0" max="100" step="0.5" value="0" autocomplete="off" aria-label="Compare before and after the reaction">
+<p id="left-name" class="tag left">Lithium metal</p>
+<p id="right-name" class="tag right">Li<sub>6</sub>PS<sub>5</sub>Cl</p>
+<p id="scale" class="scale"><span>1 nm</span><i></i></p>
+</div>
+<div class="depth">
+<svg width="100%" height="96" role="img" aria-label="Lithium by depth. Before, there is a lot in the metal and about half as much in the electrolyte. After, it is almost even all the way.">
+<path id="area" fill="#ff9d4d" fill-opacity="0.26"/><path id="before-line" fill="none" stroke="#aebcf5" stroke-width="2.5" stroke-linejoin="round"/><path id="after-line" fill="none" stroke="#ff9d4d" stroke-width="3.5" stroke-linejoin="round"/><path id="cut" stroke="#ffffff" stroke-width="3"/>
+</svg>
+<p class="key"><span>Lithium at each depth</span><span><i style="background: #aebcf5"></i>Before</span><span><i style="background: #ff9d4d"></i>After</span></p>
+</div>
+<div class="panel steps">
+<div class="pick">
+<div class="three" role="group" aria-label="Steps">
+<button class="button step" type="button" data-step="1" aria-pressed="true">1<br>Before</button>
+<button class="button step" type="button" data-step="2" aria-pressed="false">2<br>After</button>
+<button class="button step" type="button" data-step="3" aria-pressed="false">3<br>In motion</button>
+</div>
+<div class="set"><button id="pause" class="button steady" type="button">Pause</button><span id="hint" hidden>Drag the line to compare</span></div>
+</div>
+<div class="words" aria-live="polite">
+<p data-step="1">The start of the simulation: lithium metal beside a crystal of Li<sub>6</sub>PS<sub>5</sub>Cl. The two react as soon as they touch.</p>
+<p data-step="2" hidden>The same 2,524 atoms after the reaction. Every PS<sub>4</sub> group has come apart and its sulfur is now in Li<sub>2</sub>S. Most of the lithium metal has gone into the layer.</p>
+<p data-step="3" hidden>One picosecond, slowed down. Lithium moves on through the layer, while no sulfur atom gets even half way to a new place. A ring marks where each ion started.</p>
+<p id="failed" hidden>The simulation did not load. Reload the page to try again.</p>
+</div>
+<p class="reading large count"><strong id="count">1,074</strong><span id="meaning">atoms of lithium metal</span></p>
+</div>
+<ul class="atoms">
+<li><i style="width: 15px; background: #ff9d4d"></i><span>Sulfur in Li<sub>2</sub>S</span></li>
+<li><i style="width: 15px; background: #8c9eea"></i>Sulfur in the electrolyte</li>
+<li><i style="width: 15px; background: #c39fe8"></i>Chlorine</li>
+<li><i style="width: 12px; background: #1d2156; border: 2px solid #c0caf6"></i>Phosphorus</li>
+<li><i style="width: 18px; background: #aeb9da"></i>Lithium metal</li>
+<li><i style="width: 11px; background: #f1f4fd"></i>Lithium ion</li>
+</ul>
+</header>
+<main id="main" class="page">
+<div class="two">
+<section class="prose">
+<h2>How I simulate it</h2>
+<p>Every ion in a solid-state battery with a lithium metal anode has to cross this layer. I follow it atom by atom, using molecular dynamics with a machine-learned force field, and atomic charges that change as the atoms react.</p>
+<p>Left alone, the layer grows with the square root of time, as it does when lithium has to diffuse through it. With an electric field it grows about seven times faster, and the whole slab of electrolyte reacts within about 100 picoseconds.</p>
+<p>The atoms at the top of this page are from my own simulation. They show all 2,524 atoms at the start, and one picosecond of their motion once the electrolyte has reacted.</p>
+</section>
+<figure class="graph">
+<p class="over">Share of the sulfur atoms</p>
+<div class="axes">
+<div class="y"><span style="--at: 0%">0</span><span style="--at: 31.25%">25%</span><span style="--at: 62.5%">50%</span><span style="--at: 93.75%">75%</span></div>
+<div class="plot">
+<div class="field">
+<i class="base" style="--at: 0%"></i><i style="--at: 31.25%"></i><i style="--at: 62.5%"></i><i style="--at: 93.75%"></i>
+<div class="bars" role="img" aria-label="Bar chart. Before the reaction 71 per cent of the sulfur atoms have three lithium atoms within 3 ångströms, and 20 per cent have six. After it 30 per cent have seven, 55 per cent eight and 11 per cent nine.">
+<span><i style="height: 2.75%"></i><i style="height: 0%"></i></span>
+<span><i style="height: 88.88%"></i><i style="height: 0%"></i><b style="left: calc(50% + 6px); bottom: 77.63%"><i style="background: #5c6cc4"></i>Before</b></span>
+<span><i style="height: 5.38%"></i><i style="height: 0%"></i></span>
+<span><i style="height: 0.88%"></i><i style="height: 0.25%"></i></span>
+<span><i style="height: 24.5%"></i><i style="height: 3.38%"></i></span>
+<span><i style="height: 2.38%"></i><i style="height: 37.5%"></i></span>
+<span><i style="height: 0.25%"></i><i style="height: 69%"></i><b style="right: clamp(2px, 0.35vw, 6px); bottom: calc(69% + 4px)"><i style="background: #e8730c"></i>After</b></span>
+<span><i style="height: 0%"></i><i style="height: 14.13%"></i></span>
+<span><i style="height: 0%"></i><i style="height: 0.75%"></i></span>
+</div>
+</div>
+<div class="x spread"><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+<p>Lithium atoms within 3 Å of the sulfur</p>
+</div>
+</div>
+<figcaption>Before the reaction, most sulfur atoms sit in PS<sub>4</sub> groups and have three lithium neighbours. The small peak at six is sulfur outside those groups. Afterwards nearly all have seven to nine, close to the eight in a crystal of Li<sub>2</sub>S.</figcaption>
+</figure>
+<section>
+<h2>Preprint, data and talk</h2>
+<ul class="papers">
+<li><a href="https://doi.org/10.26434/chemrxiv.15010110/v1">Reversible ion transport through an irreversibly percolating Li<sub>2</sub>S interphase at the Li/Li<sub>6</sub>PS<sub>5</sub>Cl interface</a><br>
+<em>ChemRxiv</em> (2026).</li>
+<li><a href="https://github.com/TianmuYuan/Li-LPSCL-Interface">Force field, starting structure and input files</a><br>GitHub</li>
+<li><span>Effect of electric fields on ion transport at the argyrodite Li<sub>6</sub>PS<sub>5</sub>Cl and Li metal interface</span><br>Talk at Solid State Ionics 25, Singapore, July 2026</li>
+</ul>
+</section>
+<section>
+<h2>The Li<sub>2</sub>S network</h2>
+<a class="door wide" href="/research/batteries/network/"><img src="/assets/images/network.webp" alt="" width="1920" height="596"><span>The Li<sub>2</sub>S links up from one side of the layer to the other.</span><span class="go">See what stays when the lithium turns round</span></a>
+</section>
+</div>
+</main>
+<nav class="others" aria-label="Other topics">
+<a class="membranes" href="/research/membranes/"><span>Membranes</span><strong>Why do flakes speed up a membrane?</strong></a>
+<a class="ice" href="/research/ice/"><span>Ice</span><strong>How does ice start on a surface?</strong></a>
+</nav>
+<footer class="foot">
+<p>Department of Materials, University of Manchester, M13&nbsp;9PL, UK</p>
+<p class="links"><a href="mailto:%74%69%61%6E%6D%75.%79%75%61%6E@%6D%61%6E%63%68%65%73%74%65%72.%61%63.%75%6B">Email</a>
+<a href="https://scholar.google.com/citations?user=jTAXE4QAAAAJ">Google Scholar</a>
+<a href="https://orcid.org/0000-0002-3737-3885">ORCID</a>
+<a href="https://github.com/TianmuYuan">GitHub</a>
+<a href="https://www.linkedin.com/in/tianmu-yuan">LinkedIn</a></p>
+</footer>
+<script src="/assets/scripts/stage.js?56524b0b" defer></script>
+<script src="/assets/scripts/battery.js?155a916b" defer></script>
+<script src="/assets/scripts/pages.js?fa697512" defer></script>
+</body>
+</html>

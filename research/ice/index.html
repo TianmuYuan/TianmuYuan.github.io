@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ice, Tianmu (Tim) Yuan</title>
+<meta name="description" content="How does ice start on a surface? A model of freezing to play with, and the seeding method by Tianmu Yuan and colleagues.">
+<link rel="canonical" href="https://tianmuyuan.github.io/research/ice/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ice, Tianmu (Tim) Yuan">
+<meta property="og:description" content="How does ice start on a surface? A model of freezing to play with, and the seeding method by Tianmu Yuan and colleagues.">
+<meta property="og:url" content="https://tianmuyuan.github.io/research/ice/">
+<meta property="og:image" content="https://tianmuyuan.github.io/assets/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/images/icon.png?1c004868" type="image/png" sizes="180x180">
+<link rel="icon" href="/assets/images/icon.svg?1ee6f228" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/assets/images/icon.png?1c004868">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?d0a7426a">
+</head>
+<body data-page="ice">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="ground ice">
+<div class="bar">
+<p class="logo"><a href="/"><img src="/assets/images/logo-on-dark.svg?1b9e7aa5" alt="Yuan" width="152" height="64"></a></p>
+<nav class="menu" aria-label="Main">
+<a href="/research/" aria-current="true">Research</a>
+<a href="/publications/">Publications</a>
+<a href="/teaching/">Teaching</a>
+<a href="/code/">Code</a>
+<a href="/cv/">CV</a>
+</nav>
+</div>
+<div class="question">
+<h1>How does ice start on a surface?</h1>
+<p>From a seed. A small one melts, and a big enough one freezes the water around it. The size where that changes, the critical size, sets how easily ice forms.</p>
+</div>
+<canvas id="stage" class="stage" role="img" aria-label="Seeds of ice on a surface, small on the left and large on the right. The small ones melt and the large ones grow into the water."></canvas>
+<div class="panel top">
+<div class="controls">
+<p class="small">Blue dots are water, white is ice, and orange is what is left of each seed.</p>
+<label class="slider tall wide"><span>Temperature: <span id="warm-now">below the melting point</span></span><input id="warm" type="range" min="-12" max="4" value="-8" autocomplete="off"></label>
+<div class="set">
+<p class="reading large" aria-live="polite"><strong id="grew">0 of 7</strong><span id="meaning">seeds have grown so far</span></p>
+<div class="buttons"><button id="again" class="button" type="button">Start again</button><button id="pause" class="button steady" type="button">Pause</button></div>
+</div>
+</div>
+<div class="chart">
+<p class="key"><span>Molecules of ice in each seed</span><span><i style="background: #ffa35c"></i>Grew</span><span><i style="background: #6fb1d8"></i>Melted</span></p>
+<svg viewBox="0 0 400 170" role="img" aria-label="Chart of the size of each seed over time. Lines for small seeds fall to zero and lines for large seeds rise.">
+<path class="grid" d="M38 12H392M38 72H392"/><path class="axis" d="M38 132H392"/>
+<text id="top" x="30" y="17" text-anchor="end">200</text><text id="middle" x="30" y="77" text-anchor="end">100</text><text x="30" y="137" text-anchor="end">0</text>
+<text x="215" y="153" text-anchor="middle">Time</text>
+<g id="seeds"></g>
+</svg>
+</div>
+</div>
+</header>
+<main id="main" class="page">
+<div class="two">
+<section class="prose">
+<h2>Seeds that find their own place</h2>
+<p>Most freezing in nature starts on a surface, but waiting for it can outlast any simulation. Seeding skips the wait: put in a small crystal, and see whether it grows.</p>
+<p>On a surface you also need to know how the crystal sits. Our method, RSeeds, keeps each seed rigid and lets it move over the surface, above the melting point, until it settles. That shows which form of ice, which face and which rotation the surface favours, and it gives an estimate of the critical size.</p>
+<p>The model at the top of this page is the textbook lattice model of freezing, not RSeeds itself.</p>
+<ul class="papers">
+<li><a href="https://doi.org/10.1021/acs.jpcb.3c00910">RSeeds: rigid seeding method for studying heterogeneous crystal nucleation</a><br>
+<em>Journal of Physical Chemistry B</em> 127, 4112, 2023.</li>
+<li><a href="https://github.com/TianmuYuan/MD_analysis">Code that tells ice from water in a simulation</a><br>GitHub</li>
+</ul>
+</section>
+<figure>
+<img class="seed" src="/assets/images/ice-seed.webp" alt="A seed of ice, drawn as orange molecules joined by blue bonds, resting on a surface of grey, red and white atoms." width="677" height="504">
+<figcaption>A seed of ice on a surface, from the RSeeds simulations.</figcaption>
+</figure>
+</div>
+</main>
+<nav class="others" aria-label="Other topics">
+<a class="membranes" href="/research/membranes/"><span>Membranes</span><strong>Why do flakes speed up a membrane?</strong></a>
+<a class="batteries" href="/research/batteries/"><span>Batteries</span><strong>What grows between lithium and a solid electrolyte?</strong></a>
+</nav>
+<footer class="foot">
+<p>Department of Materials, University of Manchester, M13&nbsp;9PL, UK</p>
+<p class="links"><a href="mailto:%74%69%61%6E%6D%75.%79%75%61%6E@%6D%61%6E%63%68%65%73%74%65%72.%61%63.%75%6B">Email</a>
+<a href="https://scholar.google.com/citations?user=jTAXE4QAAAAJ">Google Scholar</a>
+<a href="https://orcid.org/0000-0002-3737-3885">ORCID</a>
+<a href="https://github.com/TianmuYuan">GitHub</a>
+<a href="https://www.linkedin.com/in/tianmu-yuan">LinkedIn</a></p>
+</footer>
+<script src="/assets/scripts/stage.js?56524b0b" defer></script>
+<script src="/assets/scripts/ice.js?9b74601a" defer></script>
+<script src="/assets/scripts/pages.js?fa697512" defer></script>
+</body>
+</html>

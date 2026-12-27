@@ -1,4 +1,1 @@
-User-agent: *
-Disallow:
-
-Sitemap: https://tim-yuan.github.io/sitemap.xml
+Sitemap: https://tianmuyuan.github.io/sitemap.xml
