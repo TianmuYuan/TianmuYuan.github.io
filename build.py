@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Puts the website together. It needs Python 3.8 or newer, and nothing else.
 
-    python3 build.py          shows the site at http://localhost:4000 until you press Ctrl+C.
+    python3 build.py          opens the site in your browser, until you press Ctrl+C.
                               Change a file, load the page again, and you see the change.
                               After a change in this file, start it again.
     python3 build.py build    writes the finished site into the folder _site.
@@ -13,6 +13,7 @@ import http.server
 import json
 import re
 import shutil
+import socket
 import sys
 import unicodedata
 import webbrowser
@@ -218,13 +219,15 @@ def greek(found):
 # ------------------------------------------------------------------ the pieces that pages share
 
 def menu(page):
-    """The name and the menu at the top of a page."""
+    """The logo and the menu at the top of a page."""
+    logo = "logo-on-dark" if page.get("topic") == "ice" else "logo"  # the ice page is as dark as the logo itself
     place = f"<span>{DEPARTMENT}, {UNIVERSITY}</span>" if page["address"] == "/" else ""
     items = []
     for name, address in MENU:
         here = "page" if address == page["address"] else "true" if page["address"].startswith(address) else ""
         items.append(f'<a href="{address}"' + (f' aria-current="{here}"' if here else "") + f">{name}</a>")
-    return (f'<div class="bar">\n<p class="name"><a href="/">{NAME}</a>{place}</p>\n'
+    return (f'<div class="bar">\n<p class="logo"><a href="/"><img src="{stamped(f"/assets/images/{logo}.svg")}" '
+            f'alt="Yuan" width="152" height="64"></a>{place}</p>\n'
             '<nav class="menu" aria-label="Main">\n' + "\n".join(items) + "\n</nav>\n</div>")
 
 
@@ -451,16 +454,28 @@ class Server(http.server.ThreadingHTTPServer):
             super().handle_error(*given)
 
 
-def look():
-    for port in range(4000, 4010):  # the first one that nothing else is using
+def taken(port):
+    """Whether another program answers at this port already. On a Mac two can open the same one, so it has to be asked."""
+    for address in ("127.0.0.1", "::1"):  # localhost can mean either
         try:
-            server = Server(("127.0.0.1", port), Look)
-            break
+            socket.create_connection((address, port), timeout=1).close()
+            return True
         except OSError:
-            continue
+            pass
+    return False
+
+
+def look():
+    for port in range(4100, 4110):  # the first one that nothing else is using
+        try:
+            if not taken(port):
+                server = Server(("127.0.0.1", port), Look)
+                break
+        except OSError:
+            pass
     else:
-        sys.exit("Ports 4000 to 4009 are all in use. Close another window that shows the site, and try again.")
-    print(f"The site is at http://localhost:{port}. Press Ctrl+C to stop.")
+        sys.exit("Ports 4100 to 4109 are all in use. Close another window that shows the site, and try again.")
+    print(f"Showing {HERE} at http://localhost:{port}. Press Ctrl+C to stop.")
     webbrowser.open(f"http://localhost:{port}")
     try:
         server.serve_forever()

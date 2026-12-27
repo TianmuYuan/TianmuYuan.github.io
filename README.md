@@ -8,7 +8,7 @@ My academic website. A push to `main` puts it online after a minute or two.
 python3 build.py
 ```
 
-This opens the site at http://localhost:4000. Change a file, load the page again, and the change is there. Ctrl+C stops it. It needs Python and nothing else. After a change in `build.py` itself, stop it and start it again.
+This opens the site in your browser, at the address that it prints. Change a file, load the page again, and the change is there. Ctrl+C stops it. It needs Python and nothing else. After a change in `build.py` itself, stop it and start it again.
 
 ## Where things are
 
@@ -20,6 +20,8 @@ This opens the site at http://localhost:4000. Change a file, load the page again
 | Name, job, email, profile links and menu | the settings at the top of `build.py` |
 | Colours and layout | `assets/style.css` |
 | Pictures | `assets/images` |
+| The logo | `assets/images/logo.svg`, and `logo-on-dark.svg` beside it for the ice page, which is dark blue itself |
+| The icon | `assets/images/icon.svg` for browsers, and `icon.png` beside it for phones |
 | Demonstrations | `assets/scripts`, one file for each subject, and `pages.js` for the buttons and sliders |
 
 `template.html` is what every page has around it. Where a page says `{{ menu }}`, `{{ papers ice }}` and so on, `build.py` puts in what it has worked out.
